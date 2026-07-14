@@ -1,276 +1,197 @@
 <div align="center">
 
-<img src="https://img.icons8.com/fluency/96/villa.png" width="80" alt="Wanderlust logo" />
+# ✦ Terminal Notes
 
-# Wanderlust
+**A fast, keyboard-driven note-taking TUI for your terminal — built with Bubble Tea.**
 
-**An Airbnb-inspired full-stack web app for listing, discovering, and booking unique places to stay.**
+Create, browse, edit, and delete Markdown notes without ever leaving your shell.
 
-Built with a clean MVC architecture and production-grade tooling.
-
-<br/>
-
-[![Live Demo](https://img.shields.io/badge/Live_Demo-wanderlust-FF385C?style=for-the-badge&logo=vercel&logoColor=white)](https://wanderlust-acx2.onrender.com/listings)
-[![Node.js](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
-[![Express.js](https://img.shields.io/badge/express.js-404d59?style=for-the-badge&logo=express&logoColor=61DAFB)](https://expressjs.com/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-4ea94b?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](LICENSE)
-
-[View Demo](https://wanderlust-acx2.onrender.com/listings) &nbsp;·&nbsp; [Report Bug](../../issues) &nbsp;·&nbsp; [Request Feature](../../issues)
+![Go](https://img.shields.io/badge/Go-1.21+-00ADD8?style=flat-square&logo=go&logoColor=white)
+![Bubble Tea](https://img.shields.io/badge/Bubble_Tea-TUI_Framework-FF75B7?style=flat-square&logo=terminal&logoColor=white)
+![Lip Gloss](https://img.shields.io/badge/Lip_Gloss-Styling-874BFD?style=flat-square&logo=stylelint&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-macOS_|_Linux_|_Windows-2E3440?style=flat-square&logo=gnu-bash&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
 </div>
 
 <br/>
 
+## Table of Contents
+
+![section-overview](https://img.shields.io/badge/-Overview-2E3440?style=flat-square&logo=readthedocs&logoColor=white) &nbsp;
+![section-features](https://img.shields.io/badge/-Features-2E3440?style=flat-square&logo=star&logoColor=white) &nbsp;
+![section-stack](https://img.shields.io/badge/-Tech_Stack-2E3440?style=flat-square&logo=go&logoColor=white) &nbsp;
+![section-keys](https://img.shields.io/badge/-Keybindings-2E3440?style=flat-square&logo=keyboard&logoColor=white) &nbsp;
+![section-install](https://img.shields.io/badge/-Install-2E3440?style=flat-square&logo=download&logoColor=white) &nbsp;
+![section-structure](https://img.shields.io/badge/-Structure-2E3440?style=flat-square&logo=files&logoColor=white)
+
+---
+
+## ![i](https://img.shields.io/badge/-Overview-FF385C?style=flat-square&logo=readthedocs&logoColor=white)
+
+Terminal Notes is a minimal, self-contained note vault that lives entirely in your terminal. Notes are saved as plain `.md` files under `~/.terminal-notes`, so there's no database, no server, and no lock-in — just files you already own, wrapped in a clean interactive UI powered by [Bubble Tea](https://github.com/charmbracelet/bubbletea).
+
+```
+ ┌──────────────────────────────────────────┐
+ │           WELCOME TO TODO APP             │
+ └──────────────────────────────────────────┘
+
+  Your all notes
+  ─────────────────
+  > groceries.md          Modified 14-07-2026 09:12
+    project-ideas.md      Modified 12-07-2026 21:40
+    meeting-notes.md      Modified 10-07-2026 08:03
+
+  ┌ Note deleted ────────────┐
+  └───────────────────────────┘
+
+  ctrl+N: New file  ctrl+L: List  Esc: back  ctrl+Q: quit
+```
+
+---
+
+## ![f](https://img.shields.io/badge/-Features-FF385C?style=flat-square&logo=star&logoColor=white)
+
 <table>
 <tr>
-<td width="70">
-<img src="https://img.icons8.com/fluency/48/compass.png" width="40" />
-</td>
-<td>
-
-## Overview
-
-Wanderlust is a full-stack property listing and booking platform inspired by Airbnb. Users can browse listings, view detailed information with location maps, create and manage their own listings, leave reviews, and securely sign in — all wrapped in a clean, responsive UI following the **MVC (Model–View–Controller)** pattern for maintainable, scalable code.
-
-</td>
+<th align="left" width="220">Capability</th>
+<th align="left">Details</th>
+</tr>
+<tr>
+<td>![new](https://img.shields.io/badge/-New_Note-6DA55F?style=flat-square&logo=markdown&logoColor=white)</td>
+<td>Create a new <code>.md</code> file in the vault directly from the input prompt (<code>ctrl+N</code>)</td>
+</tr>
+<tr>
+<td>![list](https://img.shields.io/badge/-Browse-4F46E5?style=flat-square&logo=list&logoColor=white)</td>
+<td>Scrollable, filterable list of every note in your vault (<code>ctrl+L</code>), with last-modified timestamps</td>
+</tr>
+<tr>
+<td>![edit](https://img.shields.io/badge/-Edit-8B5CF6?style=flat-square&logo=vim&logoColor=white)</td>
+<td>Open any note into a full-screen textarea editor and write freely</td>
+</tr>
+<tr>
+<td>![save](https://img.shields.io/badge/-Save-2E7D32?style=flat-square&logo=icloud&logoColor=white)</td>
+<td>Write changes back to disk in place with <code>ctrl+S</code> — truncates and rewrites the file safely</td>
+</tr>
+<tr>
+<td>![delete](https://img.shields.io/badge/-Delete-D32F2F?style=flat-square&logo=trash&logoColor=white)</td>
+<td>Remove a note from the list view with <code>ctrl+D</code>, instantly refreshing the vault</td>
+</tr>
+<tr>
+<td>![toast](https://img.shields.io/badge/-Toast_Popup-FF9800?style=flat-square&logo=googlemessages&logoColor=white)</td>
+<td>A self-dismissing confirmation popup ("Note deleted") appears after deletion and auto-hides after 2 seconds via <code>tea.Tick</code></td>
+</tr>
+<tr>
+<td>![nav](https://img.shields.io/badge/-Keyboard_First-455A64?style=flat-square&logo=keyboardio&logoColor=white)</td>
+<td>Every action is a single keybinding — no mouse required</td>
+</tr>
+<tr>
+<td>![alt](https://img.shields.io/badge/-Alt_Screen-263238?style=flat-square&logo=windowsterminal&logoColor=white)</td>
+<td>Runs in the terminal's alternate screen buffer, so your shell history stays clean on exit</td>
 </tr>
 </table>
 
 ---
 
-<table>
-<tr>
-<td width="70">
-<img src="https://img.icons8.com/fluency/48/hand-with-pen.png" width="40" />
-</td>
-<td>
+## ![t](https://img.shields.io/badge/-Tech_Stack-FF385C?style=flat-square&logo=go&logoColor=white)
 
-## Features
-
-</td>
-</tr>
-</table>
-
-| Icon | Feature | Description |
-|:---:|---|---|
-| <img src="https://img.icons8.com/fluency/32/list.png" width="24"/> | **Browse Listings** | Explore all available stays with images, pricing, and location details |
-| <img src="https://img.icons8.com/fluency/32/search.png" width="24"/> | **Search & Filter** | Find listings by category, location, or keyword |
-| <img src="https://img.icons8.com/fluency/32/add-property.png" width="24"/> | **Create & Edit Listings** | Authenticated users can list new properties and update existing ones |
-| <img src="https://img.icons8.com/fluency/32/delete-forever.png" width="24"/> | **Confirmed Deletion** | Delete actions trigger a lightweight confirmation popup (SweetAlert2) before anything is removed — no accidental deletes |
-| <img src="https://img.icons8.com/fluency/32/edit-property.png" width="24"/> | **Reviews & Ratings** | Leave star ratings and comments on any listing |
-| <img src="https://img.icons8.com/fluency/32/map.png" width="24"/> | **Interactive Maps** | Each listing displays its location on an embedded map |
-| <img src="https://img.icons8.com/fluency/32/lock.png" width="24"/> | **Authentication** | Secure sign-up / login with session-based auth and access control |
-| <img src="https://img.icons8.com/fluency/32/image.png" width="24"/> | **Image Uploads** | Cloud-based image storage for listing photos |
-| <img src="https://img.icons8.com/fluency/32/error.png" width="24"/> | **Error Handling** | Centralized error handling with user-friendly flash messages |
-| <img src="https://img.icons8.com/fluency/32/responsive.png" width="24"/> | **Responsive UI** | Mobile-first design that adapts across all screen sizes |
-
----
-
-<table>
-<tr>
-<td width="70">
-<img src="https://img.icons8.com/fluency/48/settings.png" width="40" />
-</td>
-<td>
-
-## Tech Stack
-
-</td>
-</tr>
-</table>
-
-<div align="center">
-
-| Layer | Technology |
+| Layer | Library |
 |---|---|
-| **Runtime** | Node.js |
-| **Framework** | Express.js |
-| **Database** | MongoDB + Mongoose |
-| **Templating** | EJS + EJS-Mate |
-| **Styling** | Bootstrap / CSS3 |
-| **Auth** | Passport.js |
-| **File Storage** | Cloudinary |
-| **Maps** | Mapbox / Leaflet |
-| **UX Popups** | SweetAlert2 |
-| **Deployment** | Render |
-
-</div>
+| Language | ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) |
+| TUI Framework | ![Bubbletea](https://img.shields.io/badge/bubbletea-FF75B7?style=flat-square&logo=charmbracelet&logoColor=white) `github.com/charmbracelet/bubbletea` |
+| Components | ![Bubbles](https://img.shields.io/badge/bubbles-874BFD?style=flat-square&logo=charmbracelet&logoColor=white) `github.com/charmbracelet/bubbles` (`list`, `textinput`, `textarea`) |
+| Styling | ![Lipgloss](https://img.shields.io/badge/lipgloss-FF6AC1?style=flat-square&logo=charmbracelet&logoColor=white) `github.com/charmbracelet/lipgloss` |
+| Storage | Plain Markdown files in `~/.terminal-notes` |
 
 ---
 
-<table>
-<tr>
-<td width="70">
-<img src="https://img.icons8.com/fluency/48/organization-chart-people.png" width="40" />
-</td>
-<td>
+## ![k](https://img.shields.io/badge/-Keybindings-FF385C?style=flat-square&logo=keyboard&logoColor=white)
 
-## Architecture (MVC)
-
-</td>
-</tr>
-</table>
-
-```
-wanderlust/
-├── controllers/        # Business logic for each resource
-├── models/              # Mongoose schemas (Listing, Review, User)
-├── routes/               # Express route definitions
-├── views/                # EJS templates
-├── public/               # Static assets (CSS, JS, images)
-├── utils/                # Helper functions, custom error classes
-├── middleware.js         # Auth & validation middleware
-├── schema.js             # Joi validation schemas
-├── app.js                # Application entry point
-└── cloudConfig.js         # Cloudinary configuration
-```
+| Key | Action |
+|---|---|
+| `ctrl+n` | Open the new-note input prompt |
+| `ctrl+l` | Show the list of all saved notes |
+| `enter` | Confirm filename / open selected note |
+| `ctrl+s` | Save and close the current note |
+| `ctrl+d` | Delete the selected note (while list is open) |
+| `esc` | Back out of input, editor, or list view |
+| `ctrl+c` / `q` | Quit the app |
 
 ---
 
-<table>
-<tr>
-<td width="70">
-<img src="https://img.icons8.com/fluency/48/hard-drive.png" width="40" />
-</td>
-<td>
-
-## Getting Started
-
-</td>
-</tr>
-</table>
+## ![in](https://img.shields.io/badge/-Installation-FF385C?style=flat-square&logo=download&logoColor=white)
 
 ### Prerequisites
 
-- Node.js (v16 or higher)
-- MongoDB (local instance or Atlas cluster)
-- Cloudinary account (for image uploads)
-- Mapbox access token (for maps)
+![req-go](https://img.shields.io/badge/-Go_1.21+-00ADD8?style=flat-square&logo=go&logoColor=white)
 
-### Installation
+### Steps
 
 ```bash
 # Clone the repository
-git clone https://github.com/<your-username>/wanderlust.git
-cd wanderlust
+git clone https://github.com/<your-username>/terminal-notes.git
+cd terminal-notes
 
 # Install dependencies
-npm install
+go mod tidy
 
-# Set up environment variables
-cp .env.example .env
+# Run it
+go run .
 ```
 
-### Environment Variables
-
-Create a `.env` file in the root directory with the following:
-
-```env
-ATLASDB_URL=your_mongodb_connection_string
-SECRET=your_session_secret
-CLOUD_NAME=your_cloudinary_cloud_name
-CLOUD_API_KEY=your_cloudinary_api_key
-CLOUD_API_SECRET=your_cloudinary_api_secret
-MAP_TOKEN=your_mapbox_access_token
-```
-
-### Run Locally
+Notes are stored at:
 
 ```bash
-node app.js
-# or with live reload
-nodemon app.js
+~/.terminal-notes/
 ```
 
-The app will be running at `http://localhost:8080`.
+### Build a binary
+
+```bash
+go build -o terminal-notes .
+./terminal-notes
+```
 
 ---
 
-<table>
-<tr>
-<td width="70">
-<img src="https://img.icons8.com/fluency/48/trash.png" width="40" />
-</td>
-<td>
+## ![s](https://img.shields.io/badge/-Project_Structure-FF385C?style=flat-square&logo=files&logoColor=white)
 
-## Delete Confirmation UX
-
-</td>
-</tr>
-</table>
-
-Instead of deleting a listing or review the instant a button is clicked, Wanderlust uses **SweetAlert2** popups to confirm destructive actions first:
-
-```js
-document.querySelectorAll(".delete-form").forEach((form) => {
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    Swal.fire({
-      title: "Are you sure?",
-      text: "This action cannot be undone.",
-      icon: "warning",
-      showCancelButton: true,
-      confirmButtonColor: "#FF385C",
-      cancelButtonColor: "#6c757d",
-      confirmButtonText: "Yes, delete it",
-    }).then((result) => {
-      if (result.isConfirmed) form.submit();
-    });
-  });
-});
 ```
-
-This prevents accidental data loss and gives users a clear, styled confirmation step before any listing or review is permanently removed.
+terminal-notes/
+├── main.go        # Model, Update, View — core Bubble Tea program loop
+├── styles.go       # Lipgloss style definitions (header, input, textarea, popup, list)
+└── go.mod
+```
 
 ---
 
-<table>
-<tr>
-<td width="70">
-<img src="https://img.icons8.com/fluency/48/collaboration.png" width="40" />
-</td>
-<td>
+## ![r](https://img.shields.io/badge/-Roadmap-FF385C?style=flat-square&logo=trello&logoColor=white)
 
-## Contributing
+- [ ] Rename existing notes
+- [ ] Search / fuzzy-filter across note contents, not just filenames
+- [ ] Confirm-before-delete prompt (currently deletes immediately on `ctrl+d`)
+- [ ] Config file for vault path and theme colors
+- [ ] Tagging / categorization support
 
-</td>
-</tr>
-</table>
+---
 
-Contributions are welcome. To contribute:
+## ![c](https://img.shields.io/badge/-Contributing-FF385C?style=flat-square&logo=git&logoColor=white)
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m "Add amazing feature"`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
+1. Fork the repo
+2. Create a branch: `git checkout -b feature/my-feature`
+3. Commit: `git commit -m "Add my feature"`
+4. Push: `git push origin feature/my-feature`
 5. Open a Pull Request
 
 ---
 
-<table>
-<tr>
-<td width="70">
-<img src="https://img.icons8.com/fluency/48/certificate.png" width="40" />
-</td>
-<td>
-
-## License
-
-</td>
-</tr>
-</table>
+## ![l](https://img.shields.io/badge/-License-FF385C?style=flat-square&logo=opensourceinitiative&logoColor=white)
 
 Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
 
----
-
 <div align="center">
+<br/>
 
-<img src="https://img.icons8.com/fluency/32/like.png" width="24"/>
-
-**If you find this project useful, consider giving it a star.**
-
-[Live Demo](https://wanderlust-acx2.onrender.com/listings) &nbsp;·&nbsp; [Report Bug](../../issues) &nbsp;·&nbsp; [Request Feature](../../issues)
+![Made with Go](https://img.shields.io/badge/Made_with-Go-00ADD8?style=flat-square&logo=go&logoColor=white)
 
 </div>
